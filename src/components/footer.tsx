@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="space-y-2 md:col-span-4">
             <p className="font-display text-2xl">{doctor.fullName}</p>
             <p className="text-paper/70">{doctor.title}</p>
-            <p className="text-paper/70">Comprehensive Ophthalmology | Laser &amp; Cataract Surgery</p>
+            <p className="text-paper/70">{doctor.focus}</p>
           </div>
 
           <div className="md:col-span-3">
@@ -60,7 +60,9 @@ export default function Footer() {
         </p>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-paper/10 pt-6 text-sm text-paper/60 md:flex-row md:items-center">
-          <p>&copy; {new Date().getFullYear()} Dr. Jomel G. Lapides, MD, DPBO. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {doctor.fullName}, {doctor.postNominals}. All rights reserved.
+          </p>
           <p>Professional eye care you can trust</p>
           <a
             href="https://visibleclinic.com"

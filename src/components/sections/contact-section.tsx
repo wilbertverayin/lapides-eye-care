@@ -85,6 +85,10 @@ export default function ContactSection() {
                 For urgent eye care needs, please call our office number. We prioritize emergency cases and will do our
                 best to accommodate you as soon as possible.
               </p>
+              <p className="mt-3 text-sm leading-relaxed text-paper/75">
+                For an eye injury, a chemical splash or sudden loss of vision, go to the nearest hospital emergency room
+                right away.
+              </p>
               <a href={contact.phoneHref} className="tap-link mt-2 gap-1 text-sm text-glint">
                 <span className="link-underline">Call {contact.phoneDisplay}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

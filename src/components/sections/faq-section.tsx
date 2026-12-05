@@ -8,13 +8,14 @@ import { Magnetic } from "@/components/motion/magnetic";
 
 const faqData = [
   {
-    question: "What services does Dr. Jomel Lapides Clinic offer?",
+    question: "What services does Dr. Lapides offer?",
     answer:
       "We offer comprehensive eye exams, cataract evaluation and surgery, pterygium removal, diabetic eye screening, glaucoma check-ups, and more. Each service is tailored to your individual needs.",
   },
   {
     question: "Do I need a referral to book an appointment?",
-    answer: "No referral is needed. You may walk in or book an appointment directly through our clinic or website.",
+    answer:
+      "No referral is needed. Call or email the clinic to book. PERC visits are by appointment only, and the Maxicare clinics are for Maxicare HMO cardholders.",
   },
   {
     question: "How long does an eye consultation take?",
@@ -45,7 +46,7 @@ export default function FaqSection() {
                   href="#contact"
                   className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-paper transition-colors hover:bg-signal hover:text-white"
                 >
-                  Get Started
+                  Book an appointment
                   <span className="h-1.5 w-1.5 rounded-full bg-glint" aria-hidden="true" />
                 </a>
               </Magnetic>
