@@ -6,7 +6,8 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import type { MotionValue } from "motion/react";
 
-const BG = "#F7FAFE";
+// Same as the rendered --paper background (hsl 214 78% 98%), so the canvas edge does not show.
+const BG = "#F6F9FE";
 const NAVY = "#0A2540";
 const BLUE = "#0B63E5";
 const SKY = "#7CB4FF";
