@@ -7,21 +7,37 @@ import ScheduleSection from "@/components/sections/schedule-section";
 import FaqSection from "@/components/sections/faq-section";
 import ContactSection from "@/components/sections/contact-section";
 import Footer from "@/components/footer";
+import { MarqueeBand } from "@/components/sections/marquee-band";
+import { MobileBookingBar } from "@/components/mobile-booking-bar";
+import { services } from "@/lib/site";
+
+const locations = [
+  "PERC, Ermita",
+  "Ideal Vision Center, SM MOA",
+  "Maxicare Cubao",
+  "Maxicare Metroeast",
+  "Maxicare Hemady",
+  "Maxicare VV Soliven",
+  "Maxicare Otis",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-background">
+    <div className="flex min-h-[100dvh] flex-col bg-background">
       <Header />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <HeroSection />
+        <MarqueeBand label="Services" items={services.map((s) => s.title)} tone="signal" speed={2.5} />
         <AboutSection />
         <ServicesSection />
         <WhyChooseUsSection />
+        <MarqueeBand label="Clinic locations" items={locations} tone="paper" speed={2} size="md" />
         <ScheduleSection />
         <FaqSection />
         <ContactSection />
       </main>
       <Footer />
+      <MobileBookingBar />
     </div>
   );
 }

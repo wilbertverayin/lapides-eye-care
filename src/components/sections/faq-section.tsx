@@ -1,14 +1,10 @@
 "use client";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { Plus } from "lucide-react";
+import { SectionLabel } from "@/components/section-label";
+import { SplitReveal } from "@/components/motion/split-reveal";
+import { Magnetic } from "@/components/motion/magnetic";
 
 const faqData = [
   {
@@ -18,8 +14,7 @@ const faqData = [
   },
   {
     question: "Do I need a referral to book an appointment?",
-    answer:
-      "No referral is needed. You may walk in or book an appointment directly through our clinic or website.",
+    answer: "No referral is needed. You may walk in or book an appointment directly through our clinic or website.",
   },
   {
     question: "How long does an eye consultation take?",
@@ -33,52 +28,51 @@ const faqData = [
   },
 ];
 
-const Blob = ({ className }: { className?: string }) => (
-    <div
-      className={cn(
-        "absolute rounded-full mix-blend-multiply filter blur-3xl opacity-30 -z-10",
-        className
-      )}
-    />
-  );
-
 export default function FaqSection() {
   return (
-    <section id="faq" className="w-full relative bg-secondary/30 py-24 sm:py-32 overflow-hidden">
-        <Blob className="w-[40rem] h-[40rem] bg-purple-200 -top-32 -left-32" />
-        <Blob className="w-[40rem] h-[40rem] bg-blue-200 -bottom-32 -right-32" />
-      <div className="container px-4 md:px-6">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-            <div className="space-y-6 text-center lg:text-left">
-                <div className="space-y-2">
-                    <h2 className="text-5xl font-black tracking-tighter bg-gradient-to-r from-primary via-blue-500 to-blue-600 bg-clip-text text-transparent">
-                        FAQs
-                    </h2>
-                    <p className="max-w-[700px] mx-auto lg:mx-0 text-foreground/80 md:text-lg">
-                        We Have Answers, For Your Questions!
-                    </p>
-                </div>
-                <Button asChild size="lg" className="rounded-full font-bold text-lg px-8 py-6 shadow-lg bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-primary-foreground transform hover:scale-105">
-                    <Link href="#contact">
-                        Get Started
-                    </Link>
-                </Button>
+    <section id="faq" className="relative bg-tint py-24 md:py-36">
+      <div className="container grid gap-12 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-5">
+          <div className="md:sticky md:top-28">
+            <SectionLabel index="05" label="FAQs" />
+            <SplitReveal
+              text={"We have answers,\nfor _your questions._"}
+              className="mt-10 font-display text-[clamp(2.3rem,4.6vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.03em]"
+            />
+            <div className="mt-10">
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-paper transition-colors hover:bg-signal hover:text-white"
+                >
+                  Get Started
+                  <span className="h-1.5 w-1.5 rounded-full bg-glint" aria-hidden="true" />
+                </a>
+              </Magnetic>
             </div>
-            <div>
-                <Accordion type="single" collapsible className="w-full space-y-3">
-                  {faqData.map((faq, index) => (
-                    <AccordionItem value={`item-${index}`} key={index} className="border-b-0 rounded-xl bg-white/60 backdrop-blur-sm shadow-sm transition-all hover:bg-white/80">
-                      <AccordionTrigger className="text-left no-underline hover:no-underline px-6 text-lg font-semibold text-foreground">
-                        {faq.question}
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <p className="px-6 text-base text-foreground/80">{faq.answer}</p>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-            </div>
+          </div>
         </div>
+
+        <AccordionPrimitive.Root type="single" collapsible className="border-t border-ink md:col-span-7">
+          {faqData.map((faq, i) => (
+            <AccordionPrimitive.Item key={faq.question} value={`item-${i}`} className="group border-b border-ink/20">
+              <AccordionPrimitive.Header>
+                <AccordionPrimitive.Trigger className="flex w-full items-start gap-5 py-7 text-left md:gap-8 md:py-9">
+                  <span className="pt-2 font-mono text-xs text-ink-soft">0{i + 1}</span>
+                  <span className="flex-1 font-display text-2xl leading-snug tracking-[-0.01em] transition-transform duration-500 ease-optic group-hover:translate-x-2 md:text-3xl">
+                    {faq.question}
+                  </span>
+                  <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/25 transition-all duration-500 ease-optic group-hover:border-ink group-data-[state=open]:rotate-45 group-data-[state=open]:border-signal group-data-[state=open]:bg-signal group-data-[state=open]:text-white">
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </AccordionPrimitive.Trigger>
+              </AccordionPrimitive.Header>
+              <AccordionPrimitive.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+                <p className="max-w-xl pb-8 pl-9 text-lg leading-relaxed text-ink-soft md:pl-12">{faq.answer}</p>
+              </AccordionPrimitive.Content>
+            </AccordionPrimitive.Item>
+          ))}
+        </AccordionPrimitive.Root>
       </div>
     </section>
   );
