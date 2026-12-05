@@ -16,6 +16,9 @@ export const contact = {
   bookingHref: "mailto:jglapides0225@gmail.com?subject=Appointment%20request",
 };
 
+// Formspree form that emails appointment requests to the clinic (set on main in PR #3).
+export const FORMSPREE_ENDPOINT = "https://formspree.io/f/meakjbyo";
+
 export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },

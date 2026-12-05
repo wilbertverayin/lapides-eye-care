@@ -2,6 +2,7 @@ import { AlertTriangle, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { Magnetic } from "@/components/motion/magnetic";
+import { ContactForm } from "@/components/contact-form";
 import { contact, officeHours } from "@/lib/site";
 
 export default function ContactSection() {
@@ -22,13 +23,15 @@ export default function ContactSection() {
           <div className="bg-ink p-6 md:col-span-7 md:p-10">
             <h3 className="eyebrow text-paper/60">Book Appointment</h3>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/80">
-              Online booking is not yet available. To book an appointment, please call or email the clinic directly.
+              Send a request and the clinic will get back to you, or call or email the clinic directly.
             </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <ContactForm />
+            <p className="eyebrow mt-12 border-t border-paper/10 pt-10 text-paper/60">Prefer to call or email?</p>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row">
               <Magnetic>
                 <a
                   href={contact.phoneHref}
-                  className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-signal px-7 py-4 font-medium text-white transition-colors hover:bg-paper hover:text-ink sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-paper/25 px-7 py-4 font-medium transition-colors hover:border-paper hover:bg-paper hover:text-ink sm:w-auto"
                 >
                   <Phone className="h-5 w-5" aria-hidden="true" />
                   Call {contact.phoneDisplay}
@@ -43,7 +46,7 @@ export default function ContactSection() {
               </a>
             </div>
 
-            <dl className="mt-14 grid gap-8 border-t border-paper/10 pt-10 sm:grid-cols-2">
+            <dl className="mt-8 grid gap-6 sm:grid-cols-2">
               <div>
                 <dt className="eyebrow text-paper/60">Email</dt>
                 <dd className="mt-1">
