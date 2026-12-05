@@ -30,7 +30,7 @@ export function MobileBookingBar() {
             className="flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-sm text-paper"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            Call
+            Call<span className="sr-only"> {contact.phoneDisplay}</span>
           </a>
           <a
             href="#contact"

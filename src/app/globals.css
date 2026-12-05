@@ -103,8 +103,14 @@
     transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .link-underline:hover,
-  .link-underline:focus-visible {
+  .link-underline:focus-visible,
+  .tap-link:hover > .link-underline,
+  .tap-link:focus-visible > .link-underline {
     background-size: 100% 1px;
+  }
+  /* A 44px-tall tap area for small text links; the underline stays on the inner .link-underline text. */
+  .tap-link {
+    @apply inline-flex min-h-11 items-center;
   }
 }
 

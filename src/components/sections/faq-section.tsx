@@ -58,7 +58,7 @@ export default function FaqSection() {
             <AccordionPrimitive.Item key={faq.question} value={`item-${i}`} className="group border-b border-ink/20">
               <AccordionPrimitive.Header>
                 <AccordionPrimitive.Trigger className="flex w-full items-start gap-5 py-7 text-left md:gap-8 md:py-9">
-                  <span className="pt-2 tabular-nums text-xs text-ink-soft">0{i + 1}</span>
+                  <span aria-hidden="true" className="pt-2 tabular-nums text-xs text-ink-soft">0{i + 1}</span>
                   <span className="flex-1 font-display text-2xl leading-snug tracking-[-0.01em] transition-transform duration-500 ease-optic group-hover:translate-x-2 md:text-3xl">
                     {faq.question}
                   </span>

@@ -119,9 +119,9 @@ export default function ScheduleSection() {
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinic.mapQuery)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-underline inline-flex items-center gap-1 text-sm font-medium"
+                        className="tap-link gap-1 text-sm font-medium"
                       >
-                        Get directions
+                        <span className="link-underline">Get directions</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         <span className="sr-only">(opens Google Maps in a new tab)</span>
                       </a>
@@ -140,14 +140,14 @@ export default function ScheduleSection() {
               Contact us directly to book your consultation at any of our convenient locations.
             </p>
           </div>
-          <div className="flex flex-col gap-3 md:col-span-6 md:items-end">
-            <a href={contact.emailHref} className="link-underline inline-flex items-center gap-3 text-lg md:text-xl">
+          <div className="flex flex-col items-start gap-1 md:col-span-6 md:items-end">
+            <a href={contact.emailHref} className="tap-link gap-3 text-lg md:text-xl">
               <Mail className="h-5 w-5" aria-hidden="true" />
-              {contact.email}
+              <span className="link-underline">{contact.email}</span>
             </a>
-            <a href={contact.phoneHref} className="link-underline inline-flex items-center gap-3 text-lg md:text-xl">
+            <a href={contact.phoneHref} className="tap-link gap-3 text-lg md:text-xl">
               <Phone className="h-5 w-5" aria-hidden="true" />
-              {contact.phoneDisplay}
+              <span className="link-underline">{contact.phoneDisplay}</span>
             </a>
           </div>
         </div>

@@ -46,17 +46,17 @@ export default function ContactSection() {
             <dl className="mt-14 grid gap-8 border-t border-paper/10 pt-10 sm:grid-cols-2">
               <div>
                 <dt className="eyebrow text-paper/60">Email</dt>
-                <dd className="mt-3">
-                  <a href={contact.emailHref} className="link-underline break-all text-lg md:text-xl">
-                    {contact.email}
+                <dd className="mt-1">
+                  <a href={contact.emailHref} className="tap-link break-all text-lg md:text-xl">
+                    <span className="link-underline">{contact.email}</span>
                   </a>
                 </dd>
               </div>
               <div>
                 <dt className="eyebrow text-paper/60">Phone</dt>
-                <dd className="mt-3">
-                  <a href={contact.phoneHref} className="link-underline text-lg md:text-xl">
-                    {contact.phoneDisplay}
+                <dd className="mt-1">
+                  <a href={contact.phoneHref} className="tap-link text-lg md:text-xl">
+                    <span className="link-underline">{contact.phoneDisplay}</span>
                   </a>
                 </dd>
               </div>
@@ -85,8 +85,8 @@ export default function ContactSection() {
                 For urgent eye care needs, please call our office number. We prioritize emergency cases and will do our
                 best to accommodate you as soon as possible.
               </p>
-              <a href={contact.phoneHref} className="link-underline mt-4 inline-flex items-center gap-1 text-sm text-glint">
-                Call now
+              <a href={contact.phoneHref} className="tap-link mt-2 gap-1 text-sm text-glint">
+                <span className="link-underline">Call {contact.phoneDisplay}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

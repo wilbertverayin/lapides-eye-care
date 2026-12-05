@@ -44,7 +44,7 @@ export default function Header() {
       )}
     >
       <div className="container flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
-        <a href="#hero" className="group flex items-baseline gap-2" aria-label="Dr. Jomel G. Lapides, home">
+        <a href="#hero" className="group flex items-baseline gap-2 py-2" aria-label="Lapides Eye Care, home">
           <span className="font-display text-xl font-medium tracking-tight md:text-2xl">Lapides</span>
           <span className="eyebrow opacity-70">Eye Care</span>
         </a>

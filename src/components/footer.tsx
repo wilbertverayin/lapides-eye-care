@@ -13,15 +13,15 @@ export default function Footer() {
 
           <div className="md:col-span-3">
             <h2 className="eyebrow text-paper/60">Quick Contact</h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-2">
               <li>
-                <a href={contact.emailHref} className="link-underline break-all text-paper/85 hover:text-paper">
-                  {contact.email}
+                <a href={contact.emailHref} className="tap-link break-all text-paper/85 hover:text-paper">
+                  <span className="link-underline">{contact.email}</span>
                 </a>
               </li>
               <li>
-                <a href={contact.phoneHref} className="link-underline text-paper/85 hover:text-paper">
-                  {contact.phoneDisplay}
+                <a href={contact.phoneHref} className="tap-link text-paper/85 hover:text-paper">
+                  <span className="link-underline">{contact.phoneDisplay}</span>
                 </a>
               </li>
             </ul>
@@ -40,11 +40,11 @@ export default function Footer() {
 
           <nav aria-label="Footer" className="md:col-span-2">
             <h2 className="eyebrow text-paper/60">Explore</h2>
-            <ul className="mt-4 space-y-1">
+            <ul className="mt-2">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="link-underline text-paper/85 hover:text-paper">
-                    {l.label}
+                  <a href={l.href} className="tap-link text-paper/85 hover:text-paper">
+                    <span className="link-underline">{l.label}</span>
                   </a>
                 </li>
               ))}
@@ -66,9 +66,10 @@ export default function Footer() {
             href="https://visibleclinic.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-paper/20 px-3 py-1 text-xs text-paper/70 transition-colors hover:border-paper/50 hover:text-paper"
+            className="inline-flex min-h-11 items-center rounded-full border border-paper/20 px-4 text-xs text-paper/70 transition-colors hover:border-paper/50 hover:text-paper"
           >
             Powered by VisibleClinic
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </div>
