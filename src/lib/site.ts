@@ -1,3 +1,5 @@
+export const siteUrl = "https://jomellapides.visibleclinic.com";
+
 export const doctor = {
   name: "Jomel G. Lapides",
   fullName: "Dr. Jomel G. Lapides",
