@@ -8,7 +8,7 @@ const contactFormSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters.").max(500, "Message must be less than 500 characters."),
 });
 
-export const FORMSPREE_ENDPOINT = "https://formspree.io/f/FORMSPREE_FORM_ID";
+export const FORMSPREE_ENDPOINT = "https://formspree.io/f/meakjbyo";
 
 export type FormState = {
   message: string;
