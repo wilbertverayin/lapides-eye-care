@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Manrope } from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
 import { MotionProviders } from "@/components/motion/providers";
 import { siteUrl } from "@/lib/site";
 import { physicianJsonLd } from "@/lib/structured-data";
@@ -68,7 +67,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProviders>{children}</MotionProviders>
-        <Toaster />
       </body>
     </html>
   );
