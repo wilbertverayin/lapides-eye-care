@@ -28,12 +28,26 @@ export function LensStage({ progress, className }: { progress: MotionValue<numbe
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (reduce) {
+    // Read the media query directly: on the hydration pass `reduce` is still the server value (false),
+    // which used to start the three.js download for reduced-motion visitors too.
+    const reduced = reduce || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
+      .connection;
+    const slow = Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType ?? "");
+    if (reduced || slow || !supportsWebGL()) {
       setMode("static");
       return;
     }
     setLite(window.matchMedia("(max-width: 767px), (pointer: coarse)").matches);
-    setMode(supportsWebGL() ? "webgl" : "static");
+    // The SVG lens is already on screen, so load the three.js scene once the page is idle
+    // instead of competing with the first paint.
+    const start = () => setMode("webgl");
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(start, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(start, 1200);
+    return () => clearTimeout(id);
   }, [reduce]);
 
   useEffect(() => {
