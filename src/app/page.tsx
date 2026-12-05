@@ -27,11 +27,11 @@ export default function Home() {
       <Header />
       <main id="main" className="flex-1">
         <HeroSection />
-        <MarqueeBand label="Services" items={services.map((s) => s.title)} tone="signal" speed={2.5} />
+        <MarqueeBand label="Services" items={services.map((s) => s.title)} tone="signal" speed={0.8} />
         <AboutSection />
         <ServicesSection />
         <WhyChooseUsSection />
-        <MarqueeBand label="Clinic locations" items={locations} tone="paper" speed={2} size="md" />
+        <MarqueeBand label="Clinic locations" items={locations} tone="paper" speed={0.7} size="md" />
         <ScheduleSection />
         <FaqSection />
         <ContactSection />

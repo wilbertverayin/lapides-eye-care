@@ -12,7 +12,7 @@ export default function ContactSection() {
 
         <SplitReveal
           text={"Ready to take care\nof _your vision?_"}
-          className="mt-10 max-w-5xl font-display text-[clamp(2.6rem,7vw,6.8rem)] font-medium leading-[0.92] tracking-[-0.035em]"
+          className="mt-10 max-w-5xl font-display text-[clamp(2.4rem,6vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
         />
         <p className="mt-8 max-w-lg text-lg leading-relaxed text-paper/70">
           Get in touch to schedule your appointment.
@@ -28,7 +28,6 @@ export default function ContactSection() {
               <Magnetic>
                 <a
                   href={contact.phoneHref}
-                  data-cursor="Call"
                   className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-signal px-7 py-4 font-medium text-white transition-colors hover:bg-paper hover:text-ink sm:w-auto"
                 >
                   <Phone className="h-5 w-5" aria-hidden="true" />

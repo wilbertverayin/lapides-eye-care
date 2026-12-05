@@ -35,13 +35,12 @@ export function MarqueeBand({ items, label, tone = "paper", speed = 3, size = "l
       )}
     >
       <Marquee label={label} speed={speed}>
-        {items.map((item, i) => (
+        {items.map((item) => (
           <span
             key={item}
             className={cn(
-              "flex items-center gap-8 pr-8 font-display tracking-[-0.02em] md:gap-12 md:pr-12",
+              "flex items-center gap-8 pr-8 font-display font-medium tracking-[-0.02em] md:gap-12 md:pr-12",
               size === "lg" ? "text-[clamp(2.4rem,6vw,5.5rem)]" : "text-[clamp(1.6rem,3.2vw,2.8rem)]",
-              i % 2 === 1 && "italic"
             )}
           >
             {item}

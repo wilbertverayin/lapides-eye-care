@@ -54,7 +54,7 @@ function Reason({ index, onActive }: { index: number; onActive: (i: number) => v
         viewport={{ margin: "-35% 0px -35% 0px" }}
         transition={{ duration: 0.6 }}
       >
-        <span className="font-mono text-sm text-glint">0{index + 1} / 05</span>
+        <span className="tabular-nums text-sm text-glint">0{index + 1} / 05</span>
         <h3 className="mt-4 font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1.02] tracking-[-0.02em]">{r.title}</h3>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-paper/70">{r.description}</p>
       </motion.div>
@@ -77,7 +77,7 @@ export default function WhyChooseUsSection() {
         <SectionLabel index="03" label="Why choose us" className="text-paper/70" />
         <SplitReveal
           text={"Care, measured\nto _the patient._"}
-          className="mt-10 max-w-4xl font-display text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em]"
+          className="mt-10 max-w-4xl font-display text-[clamp(2.3rem,5vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.03em]"
         />
 
         <div ref={ref} className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12 md:gap-10">

@@ -18,7 +18,7 @@ export default function AboutSection() {
 
         <SplitReveal
           text={"Exceptional, _patient-centered_\neye care."}
-          className="mt-10 max-w-5xl font-display text-[clamp(2.5rem,6.4vw,6rem)] font-medium leading-[0.95] tracking-[-0.03em]"
+          className="mt-10 max-w-5xl font-display text-[clamp(2.3rem,5.4vw,5rem)] font-semibold leading-[1.04] tracking-[-0.03em]"
         />
 
         <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
@@ -50,7 +50,7 @@ export default function AboutSection() {
                     key={cred}
                     className="group flex items-baseline gap-6 border-b border-ink/15 py-5 transition-colors duration-500 hover:bg-ink hover:text-paper md:px-3"
                   >
-                    <span className="font-mono text-xs text-ink-soft transition-colors group-hover:text-glint">
+                    <span className="tabular-nums text-xs text-ink-soft transition-colors group-hover:text-glint">
                       0{i + 1}
                     </span>
                     <span className="font-display text-xl md:text-2xl">{cred}</span>

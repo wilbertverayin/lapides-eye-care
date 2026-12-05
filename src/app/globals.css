@@ -76,7 +76,11 @@
     --hl: var(--glint);
   }
   .eyebrow {
-    @apply font-mono text-[0.72rem] uppercase tracking-[0.18em];
+    @apply text-sm font-medium tracking-[0.01em];
+  }
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   .grain {
     position: relative;

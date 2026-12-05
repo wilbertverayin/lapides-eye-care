@@ -37,7 +37,7 @@ export default function FaqSection() {
             <SectionLabel index="05" label="FAQs" />
             <SplitReveal
               text={"We have answers,\nfor _your questions._"}
-              className="mt-10 font-display text-[clamp(2.3rem,4.6vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.03em]"
+              className="mt-10 font-display text-[clamp(2.1rem,4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
             />
             <div className="mt-10">
               <Magnetic>
@@ -58,7 +58,7 @@ export default function FaqSection() {
             <AccordionPrimitive.Item key={faq.question} value={`item-${i}`} className="group border-b border-ink/20">
               <AccordionPrimitive.Header>
                 <AccordionPrimitive.Trigger className="flex w-full items-start gap-5 py-7 text-left md:gap-8 md:py-9">
-                  <span className="pt-2 font-mono text-xs text-ink-soft">0{i + 1}</span>
+                  <span className="pt-2 tabular-nums text-xs text-ink-soft">0{i + 1}</span>
                   <span className="flex-1 font-display text-2xl leading-snug tracking-[-0.01em] transition-transform duration-500 ease-optic group-hover:translate-x-2 md:text-3xl">
                     {faq.question}
                   </span>

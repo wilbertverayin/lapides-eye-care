@@ -35,11 +35,7 @@ export default function HeroSection() {
     >
       <LensStage
         progress={scrollYProgress}
-        className="absolute inset-x-0 top-14 h-[40svh] md:inset-y-0 md:left-auto md:right-0 md:top-0 md:h-auto md:w-[58%]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper via-paper/50 to-transparent md:bg-gradient-to-r md:from-paper md:via-paper/70 md:to-transparent"
+        className="absolute inset-x-0 top-14 h-[40svh] md:bottom-24 md:left-auto md:right-[3%] md:top-24 md:h-auto md:w-[45%]"
       />
 
       <motion.div
@@ -57,10 +53,10 @@ export default function HeroSection() {
           delay={0.2}
           stagger={0.09}
           text={`Jomel G.\n_Lapides_`}
-          className="font-display text-[clamp(3.4rem,10.5vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.035em]"
+          className="font-display text-[clamp(3rem,8vw,7.6rem)] font-bold leading-[0.98] tracking-[-0.04em]"
         />
 
-        <motion.p {...fadeUp(0.55)} className="mt-4 font-mono text-sm tracking-[0.2em] text-ink-soft">
+        <motion.p {...fadeUp(0.55)} className="mt-4 text-base font-medium tracking-[0.04em] text-ink-soft">
           {doctor.postNominals}
         </motion.p>
 
@@ -73,7 +69,6 @@ export default function HeroSection() {
           <Magnetic>
             <a
               href="#contact"
-              data-cursor="Book"
               className="group inline-flex items-center gap-3 rounded-full bg-signal py-4 pl-7 pr-5 text-base font-medium text-white shadow-[0_18px_40px_-18px_hsl(var(--signal))] transition-colors hover:bg-ink"
             >
               Book an appointment

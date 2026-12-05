@@ -62,7 +62,7 @@ export default function Header() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 block translate-y-full italic text-[hsl(var(--hl))] transition-transform duration-500 ease-optic group-hover:translate-y-0"
+                  className="absolute inset-0 block translate-y-full text-[hsl(var(--hl))] transition-transform duration-500 ease-optic group-hover:translate-y-0"
                 >
                   {link.label}
                 </span>
@@ -74,14 +74,13 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <a
             href={contact.phoneHref}
-            className="hidden font-mono text-xs tracking-wider opacity-80 transition-opacity hover:opacity-100 lg:block"
+            className="hidden tabular-nums text-xs tracking-wider opacity-80 transition-opacity hover:opacity-100 lg:block"
           >
             {contact.phoneDisplay}
           </a>
           <Magnetic className="hidden md:inline-block">
             <a
               href="#contact"
-              data-cursor="Book"
               className="inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
@@ -118,7 +117,7 @@ export default function Header() {
                     transition={{ delay: 0.1 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                     className="flex items-baseline gap-4 border-b border-paper/10 py-4 font-display text-4xl"
                   >
-                    <span className="font-mono text-xs text-glint">0{i + 1}</span>
+                    <span className="tabular-nums text-xs text-glint">0{i + 1}</span>
                     {link.label}
                   </motion.a>
                 ))}

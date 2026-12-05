@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
 import { SplitReveal } from "@/components/motion/split-reveal";
@@ -11,18 +11,13 @@ import { cn } from "@/lib/utils";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ScheduleSection() {
-  const [selected, setSelected] = useState(1);
   const [today, setToday] = useState<number | null>(null);
 
   useEffect(() => {
     const name = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "Asia/Manila" }).format(new Date());
     const index = week.findIndex((d) => d.day === name);
-    if (index < 0) return;
-    setToday(index);
-    if (week[index].clinic) setSelected(index);
+    if (index >= 0) setToday(index);
   }, []);
-
-  const day = week[selected];
 
   return (
     <section id="schedule" className="relative bg-white py-24 md:py-36">
@@ -34,7 +29,7 @@ export default function ScheduleSection() {
           <div className="md:col-span-7">
             <SplitReveal
               text={"Find Dr. Lapides\nacross _Metro Manila._"}
-              className="font-display text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em]"
+              className="font-display text-[clamp(2.3rem,5vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.03em]"
             />
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-ink-soft">
               Find Dr. Lapides at multiple convenient locations throughout Metro Manila.
@@ -42,76 +37,49 @@ export default function ScheduleSection() {
           </div>
         </div>
 
-        <div className="mt-16 overflow-hidden rounded-sm bg-ink text-paper md:mt-24">
-          <div role="group" aria-label="Choose a day" className="grid grid-cols-7 border-b border-paper/10">
-            {week.map((d, i) => {
-              const open = Boolean(d.clinic);
-              const isSelected = i === selected;
-              return (
-                <button
-                  key={d.day}
-                  type="button"
-                  aria-pressed={isSelected}
-                  aria-controls="day-detail"
-                  aria-label={`${d.day}${open ? "" : ", no clinic listed"}${today === i ? ", today" : ""}`}
-                  onClick={() => setSelected(i)}
-                  className={cn(
-                    "relative flex flex-col items-center gap-2 py-5 transition-colors md:py-7",
-                    open ? "text-paper" : "text-paper/35",
-                    !isSelected && "hover:bg-paper/5"
-                  )}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="day-pill"
-                      className="absolute inset-1 rounded-sm bg-signal"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span className={cn("relative font-mono text-xs uppercase tracking-[0.16em] md:text-sm", isSelected && "text-white")}>
-                    {d.short}
-                  </span>
-                  <span
-                    className={cn(
-                      "relative h-1.5 w-1.5 rounded-full",
-                      open ? (isSelected ? "bg-white" : "bg-glint") : "border border-paper/30"
-                    )}
-                  />
-                  {today === i && (
-                    <span className={cn("eyebrow relative text-[0.6rem]", isSelected ? "text-white" : "text-paper/60")}>Today</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <div id="day-detail" aria-live="polite" className="relative min-h-[15rem] p-6 md:min-h-[13rem] md:p-10">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={selected}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.4, ease }}
-                className="grid gap-6 md:grid-cols-12 md:items-end"
+        <ol
+          aria-label="Weekly clinic schedule"
+          className="mt-16 overflow-hidden rounded-md bg-ink text-paper md:mt-24 lg:grid lg:grid-cols-7"
+        >
+          {week.map((d, i) => {
+            const isToday = today === i;
+            return (
+              <motion.li
+                key={d.day}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, ease, delay: i * 0.05 }}
+                className={cn(
+                  "flex gap-5 border-b border-paper/10 px-5 py-5 last:border-b-0 lg:flex-col lg:gap-4 lg:border-b-0 lg:border-r lg:px-5 lg:py-7 lg:last:border-r-0",
+                  isToday && "bg-signal text-white"
+                )}
               >
-                <p className="font-display text-5xl italic tracking-[-0.02em] md:col-span-4 md:text-7xl">{day.day}</p>
-                {day.clinic ? (
-                  <div className="md:col-span-8">
-                    <p className="font-display text-2xl md:text-4xl">{day.clinic}</p>
-                    <p className="mt-2 text-paper/70 md:text-lg">{day.where}</p>
-                    <p className="eyebrow mt-4 inline-flex items-center gap-2 text-glint">
-                      <span className="h-1.5 w-1.5 rounded-full bg-glint" />
-                      {day.detail}
-                    </p>
+                <div className="w-24 shrink-0 lg:w-auto">
+                  <h3 className="font-display text-lg font-semibold">
+                    <span className="lg:hidden">{d.day}</span>
+                    <span className="hidden lg:inline">{d.short}</span>
+                    {isToday && <span className="sr-only"> (today)</span>}
+                  </h3>
+                  {isToday && (
+                    <span aria-hidden="true" className="mt-1 inline-block rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-signal">
+                      Today
+                    </span>
+                  )}
+                </div>
+                {d.clinic ? (
+                  <div className="text-sm leading-relaxed">
+                    <p className="font-semibold">{d.clinic}</p>
+                    <p className={cn("mt-1", isToday ? "text-white" : "text-paper/75")}>{d.where}</p>
+                    <p className={cn("mt-2 font-medium", isToday ? "text-white" : "text-glint")}>{d.detail}</p>
                   </div>
                 ) : (
-                  <p className="text-paper/70 md:col-span-8 md:text-lg">No clinic is listed for this day.</p>
+                  <p className={cn("text-sm", isToday ? "text-white" : "text-paper/55")}>No clinic</p>
                 )}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+              </motion.li>
+            );
+          })}
+        </ol>
 
         <ul className="mt-16 border-t border-ink md:mt-24">
           {clinics.map((clinic, i) => (
@@ -151,7 +119,6 @@ export default function ScheduleSection() {
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinic.mapQuery)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        data-cursor="Map"
                         className="link-underline inline-flex items-center gap-1 text-sm font-medium"
                       >
                         Get directions

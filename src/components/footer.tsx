@@ -54,7 +54,7 @@ export default function Footer() {
 
         <p
           aria-hidden="true"
-          className="mt-16 h-[17vw] select-none overflow-hidden font-display text-[22vw] font-medium leading-[0.8] tracking-[-0.05em] text-paper/[0.08] md:mt-20"
+          className="mt-16 h-[17vw] select-none overflow-hidden font-display text-[20vw] font-bold leading-[0.8] tracking-[-0.06em] text-paper/[0.08] md:mt-20"
         >
           Lapides
         </p>

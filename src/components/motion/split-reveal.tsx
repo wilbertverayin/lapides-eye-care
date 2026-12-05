@@ -63,7 +63,7 @@ export function SplitReveal({
                     <motion.span
                       className={cn(
                         "inline-block will-change-transform",
-                        italic && "italic text-[hsl(var(--hl))]"
+                        italic && "text-[hsl(var(--hl))]"
                       )}
                       variants={word}
                       custom={{ delay: delay + order * stagger }}

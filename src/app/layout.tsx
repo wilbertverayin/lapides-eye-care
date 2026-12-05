@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Bodoni_Moda, Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Manrope } from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { MotionProviders } from "@/components/motion/providers";
 
-const display = Bodoni_Moda({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-display',
-  display: 'swap',
-});
+const display = Manrope({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://jomellapides.visibleclinic.com'),
@@ -47,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="font-body antialiased">
         <a
           href="#main"

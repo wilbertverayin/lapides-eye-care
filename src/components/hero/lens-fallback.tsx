@@ -44,11 +44,6 @@ export function LensFallback({ className }: { className?: string }) {
             <stop offset="50%" stopColor="#0B63E5" stopOpacity="0.7" />
             <stop offset="100%" stopColor="#0B63E5" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id="lens-glass" cx="35%" cy="30%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.28" />
-            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.12" />
-          </radialGradient>
         </defs>
         <circle r="168" fill="#1d4e8f" />
         <circle r="120" fill="url(#lens-glow)" />
@@ -65,10 +60,6 @@ export function LensFallback({ className }: { className?: string }) {
           ))}
         </g>
         <circle r="226" fill="none" stroke="#0B63E5" strokeOpacity="0.7" strokeWidth="0.8" />
-        <g transform="translate(46 -30)">
-          <circle r="104" fill="url(#lens-glass)" stroke="#c8d6e8" strokeWidth="2" />
-          <path d="M -70 -48 A 86 86 0 0 1 -20 -86" fill="none" stroke="#ffffff" strokeOpacity="0.5" strokeWidth="3" strokeLinecap="round" />
-        </g>
       </svg>
     </div>
   );

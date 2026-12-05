@@ -2,8 +2,8 @@
 
 import { useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, MeshTransmissionMaterial } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer } from "@react-three/drei";
 import type { MotionValue } from "motion/react";
 
 const BG = "#F7FAFE";
@@ -14,6 +14,7 @@ const BLADES = 9;
 const BLADE_W = 2.6;
 const BLADE_H = 1.6;
 const BARREL = 2.15;
+const OUTER = BARREL + 0.65;
 
 type Pointer = MutableRefObject<{ x: number; y: number }>;
 
@@ -81,15 +82,14 @@ function Aperture({ progress }: { progress: MotionValue<number> }) {
   const glow = useGlowTexture();
   const glowRef = useRef<THREE.Mesh>(null);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     const p = Math.min(progress.get() * 1.6, 1);
-    const t = state.clock.elapsedTime;
-    const target = THREE.MathUtils.lerp(1.15, 0.22, p) + Math.sin(t * 0.7) * 0.07;
+    const target = THREE.MathUtils.lerp(1.15, 0.6, p);
     opening.current = THREE.MathUtils.damp(opening.current, target, 3.5, delta);
     for (const blade of blades.current) {
       if (blade) blade.position.y = opening.current + BLADE_H / 2;
     }
-    if (group.current) group.current.rotation.z += delta * (0.05 + p * 0.4);
+    if (group.current) group.current.rotation.z += delta * 0.03;
     if (glowRef.current) {
       const s = 0.6 + opening.current * 1.1;
       glowRef.current.scale.setScalar(s);
@@ -141,52 +141,16 @@ function Aperture({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-function Lens({ progress, pointer, lite }: { progress: MotionValue<number>; pointer: Pointer; lite: boolean }) {
-  const ref = useRef<THREE.Group>(null);
-
-  useFrame((state, delta) => {
-    const g = ref.current;
-    if (!g) return;
-    const p = progress.get();
-    const { x, y } = pointer.current;
-    const t = state.clock.elapsedTime;
-    const tx = x * 0.9 + Math.sin(t * 0.35) * 0.25;
-    const ty = y * 0.6 + Math.cos(t * 0.3) * 0.2 - p * 1.2;
-    g.position.x = THREE.MathUtils.damp(g.position.x, tx, 2.5, delta);
-    g.position.y = THREE.MathUtils.damp(g.position.y, ty, 2.5, delta);
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -y * 0.5 + p * 0.6, 3, delta);
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, x * 0.6, 3, delta);
-    const s = THREE.MathUtils.damp(g.scale.x, 1 + p * 0.5, 3, delta);
-    g.scale.setScalar(s);
-  });
-
-  return (
-    <group ref={ref} position={[0, 0, 1.8]}>
-      <mesh scale={[1, 1, 0.3]}>
-        <sphereGeometry args={[1.2, lite ? 48 : 96, lite ? 48 : 96]} />
-        <MeshTransmissionMaterial
-          samples={lite ? 4 : 8}
-          resolution={lite ? 256 : 768}
-          thickness={1.1}
-          ior={1.5}
-          chromaticAberration={0.04}
-          anisotropicBlur={0.12}
-          distortion={0.15}
-          distortionScale={0.4}
-          temporalDistortion={0.05}
-          roughness={0}
-          clearcoat={1}
-          attenuationDistance={2}
-          attenuationColor="#eaf2ff"
-          color="#ffffff"
-        />
-      </mesh>
-      <mesh>
-        <torusGeometry args={[1.2, 0.022, 16, 128]} />
-        <meshStandardMaterial color="#c8d6e8" metalness={1} roughness={0.2} />
-      </mesh>
-    </group>
-  );
+function FitCamera() {
+  const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const { width, height } = useThree((s) => s.size);
+  useLayoutEffect(() => {
+    const aspect = width / Math.max(height, 1);
+    const half = THREE.MathUtils.degToRad(camera.fov / 2);
+    camera.position.z = (OUTER * 1.12) / Math.tan(half) / Math.min(1, aspect);
+    camera.updateProjectionMatrix();
+  }, [camera, width, height]);
+  return null;
 }
 
 function Rig({ progress, pointer }: { progress: MotionValue<number>; pointer: Pointer }) {
@@ -196,8 +160,8 @@ function Rig({ progress, pointer }: { progress: MotionValue<number>; pointer: Po
     if (!g) return;
     const p = progress.get();
     const { x, y } = pointer.current;
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, y * 0.08 - p * 0.35, 2, delta);
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, -x * 0.1, 2, delta);
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, y * 0.06 - p * 0.2, 1.5, delta);
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, -x * 0.08, 1.5, delta);
   });
   return (
     <group ref={ref}>
@@ -213,7 +177,7 @@ export default function LensScene({ progress, pointer, active, lite, onReady, cl
       aria-hidden="true"
       dpr={lite ? [1, 1.25] : [1, 1.75]}
       frameloop={active ? "always" : "never"}
-      camera={{ position: [0, 0, lite ? 10 : 8], fov: 38 }}
+      camera={{ position: [0, 0, 9], fov: 38 }}
       gl={{ antialias: !lite, alpha: false, powerPreference: "high-performance" }}
       onCreated={() => onReady()}
     >
@@ -221,7 +185,7 @@ export default function LensScene({ progress, pointer, active, lite, onReady, cl
       <ambientLight intensity={0.4} />
       <directionalLight position={[3, 4, 5]} intensity={1.2} />
       <Rig progress={progress} pointer={pointer} />
-      <Lens progress={progress} pointer={pointer} lite={lite} />
+      <FitCamera />
       <Environment resolution={lite ? 128 : 256}>
         <color attach="background" args={["#cfe0f7"]} />
         <group rotation={[-Math.PI / 3, 0, 1]}>

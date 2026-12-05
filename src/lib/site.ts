@@ -116,30 +116,25 @@ export const services = [
     title: "General Eye Consultation",
     description: "Comprehensive eye examinations and vision assessments for patients of all ages.",
     features: ["Complete vision testing", "Eye health evaluation", "Prescription updates", "Preventive care"],
-    image: "/slitlamp-blue.jpeg",
   },
   {
     title: "Cataract Screening & Surgery",
     description: "Advanced cataract diagnosis and state-of-the-art surgical treatment options.",
     features: ["Early detection", "Pre-surgical evaluation", "Modern surgical techniques", "Post-operative care"],
-    image: "/jomellapides-operating-blue.jpeg",
   },
   {
     title: "Laser Procedures",
     description: "Precision laser treatments for various eye conditions and vision correction.",
     features: ["Laser vision correction", "Retinal treatments", "Glaucoma management", "Advanced technology"],
-    image: "/slitlamp-blue.jpeg",
   },
   {
     title: "Eye Health Maintenance",
     description: "Ongoing care and monitoring to preserve optimal eye health and vision.",
     features: ["Regular check-ups", "Disease prevention", "Health monitoring", "Lifestyle guidance"],
-    image: "/glasses.jpeg",
   },
   {
     title: "HMO Eye Check-ups",
     description: "Comprehensive eye examinations covered under Maxicare HMO plans.",
     features: ["Maxicare coverage", "Routine examinations", "Health screenings", "Insurance processing"],
-    image: "/glasses.jpeg",
   },
 ];
