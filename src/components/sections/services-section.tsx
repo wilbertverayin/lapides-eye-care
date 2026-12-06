@@ -1,123 +1,67 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-import { Eye, Search, Zap, Heart, BriefcaseMedical } from "lucide-react";
+"use client";
 
-const services = [
-  {
-    icon: <Eye className="h-7 w-7 text-primary" />,
-    iconContainerClass: "bg-purple-100/70",
-    title: "General Eye Consultation",
-    description: "Comprehensive eye examinations and vision assessments for patients of all ages.",
-    features: [
-      "Complete vision testing",
-      "Eye health evaluation",
-      "Prescription updates",
-      "Preventive care",
-    ],
-  },
-  {
-    icon: <Search className="h-7 w-7 text-blue-500" />,
-    iconContainerClass: "bg-blue-100/70",
-    title: "Cataract Screening & Surgery",
-    description: "Advanced cataract diagnosis and state-of-the-art surgical treatment options.",
-    features: [
-      "Early detection",
-      "Pre-surgical evaluation",
-      "Modern surgical techniques",
-      "Post-operative care",
-    ],
-  },
-  {
-    icon: <Zap className="h-7 w-7 text-yellow-500" />,
-    iconContainerClass: "bg-yellow-100/70",
-    title: "Laser Procedures",
-    description: "Precision laser treatments for various eye conditions and vision correction.",
-    features: [
-      "Laser vision correction",
-      "Retinal treatments",
-      "Glaucoma management",
-      "Advanced technology",
-    ],
-  },
-  {
-    icon: <Heart className="h-7 w-7 text-green-500 fill-green-500" />,
-    iconContainerClass: "bg-green-100/70",
-    title: "Eye Health Maintenance",
-    description: "Ongoing care and monitoring to preserve optimal eye health and vision.",
-    features: [
-      "Regular check-ups",
-      "Disease prevention",
-      "Health monitoring",
-      "Lifestyle guidance",
-    ],
-  },
-  {
-    icon: <BriefcaseMedical className="h-7 w-7 text-red-500" />,
-    iconContainerClass: "bg-red-100/70",
-    title: "HMO Eye Check-ups",
-    description: "Comprehensive eye examinations covered under Maxicare HMO plans.",
-    features: [
-      "Maxicare coverage",
-      "Routine examinations",
-      "Health screenings",
-      "Insurance processing",
-    ],
-  },
-];
+import { motion } from "motion/react";
+import { SectionLabel } from "@/components/section-label";
+import { SplitReveal } from "@/components/motion/split-reveal";
+import { services } from "@/lib/site";
 
-const Blob = ({ className }: { className?: string }) => (
-  <div
-    className={cn(
-      "absolute rounded-full mix-blend-multiply filter blur-3xl opacity-40 -z-10",
-      className
-    )}
-  />
-);
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="w-full relative py-24 sm:py-32 bg-white overflow-hidden">
-      <Blob className="w-96 h-96 bg-blue-200 -top-16 right-0" />
-      <Blob className="w-96 h-96 bg-purple-200 -bottom-32 -left-16" />
-
-      <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-16">
-          <div className="space-y-2">
-            <h2 className="text-5xl font-black tracking-tighter bg-gradient-to-r from-primary via-blue-500 to-blue-600 bg-clip-text text-transparent">
-              Services Offered
-            </h2>
-            <p className="max-w-[700px] text-foreground/70 md:text-lg">
-              Comprehensive eye care services designed to meet all your vision and eye health needs
+    <section id="services" className="relative bg-white pb-24 md:pb-36">
+      <div className="container">
+        <div className="grid gap-8 border-t border-ink/15 pt-24 md:grid-cols-12 md:pt-36">
+          <div className="md:col-span-5">
+            <SectionLabel index="02" label="Services Offered" />
+          </div>
+          <div className="md:col-span-7">
+            <SplitReveal
+              text={"From first exam\nto _surgery._"}
+              className="font-display text-[clamp(2.3rem,5vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.03em]"
+            />
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-ink-soft">
+              Comprehensive eye care services designed to meet all your vision and eye health needs.
             </p>
           </div>
         </div>
-        <div className="mx-auto grid max-w-sm gap-8 sm:max-w-none sm:grid-cols-2 lg:grid-cols-3 xl:max-w-6xl">
-          {services.map((service, index) => (
-            <Card key={index} className="flex flex-col p-8 bg-white/50 backdrop-blur-sm border border-purple-100/80 rounded-3xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
-              <CardContent className="flex flex-col items-start gap-6 p-0 h-full">
-                <div className={cn("w-14 h-14 flex items-center justify-center rounded-2xl bg-white shadow-md", service.iconContainerClass)}>
-                    {service.icon}
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold text-blue-900">
-                    {service.title}
-                  </h3>
-                  <p className="text-foreground/80 text-base">
-                    {service.description}
-                  </p>
-                </div>
-                <ul className="space-y-3 pt-4 border-t border-purple-100/80 w-full mt-auto">
-                  {service.features.map((feature, fIndex) => (
-                    <li key={fIndex} className="flex items-start">
-                      <div className="w-2 h-2 rounded-full bg-primary mr-3 shrink-0 mt-[0.4rem]" />
-                      <span className="text-foreground/90">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+
+        <ol className="mt-16 border-t border-ink md:mt-24">
+          {services.map((service, i) => (
+            <motion.li
+              key={service.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.9, ease, delay: i * 0.05 }}
+              className="group relative grid gap-6 border-b border-ink/20 py-8 md:grid-cols-12 md:gap-10 md:py-12"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-700 ease-optic group-hover:scale-y-100"
+              />
+              <span className="relative text-sm font-medium tabular-nums text-ink-soft transition-colors duration-500 group-hover:text-glint md:col-span-1 md:pt-3">
+                0{i + 1}
+              </span>
+              <div className="relative md:col-span-6">
+                <h3 className="font-display text-[clamp(1.75rem,3.2vw,3rem)] font-medium leading-[1.08] transition-all duration-700 ease-optic group-hover:translate-x-3 group-hover:text-paper">
+                  {service.title}
+                </h3>
+                <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft transition-colors duration-500 group-hover:text-paper/75">
+                  {service.description}
+                </p>
+              </div>
+              <ul className="relative grid grid-cols-2 gap-x-6 gap-y-2 self-end text-sm text-ink-soft transition-colors duration-500 group-hover:text-paper/80 md:col-span-4 md:col-start-9 md:grid-cols-1">
+                {service.features.map((f) => (
+                  <li key={f} className="flex items-center gap-3">
+                    <span className="h-px w-3 bg-current" aria-hidden="true" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

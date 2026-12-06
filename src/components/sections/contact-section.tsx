@@ -1,164 +1,103 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { submitContactForm, type FormState } from "@/app/actions";
-import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Mail, Phone, Clock, AlertTriangle } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { doctor } from "@/content/doctor";
-
-function SubmitButton({ pending }: { pending: boolean }) {
-  return (
-    <Button
-      type="submit"
-      disabled={pending}
-      className="w-full font-bold text-lg py-6 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-primary-foreground transform hover:scale-105 rounded-full"
-    >
-      {pending ? (
-        <>
-          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2"></div>
-          Sending...
-        </>
-      ) : (
-        "Book Appointment"
-      )}
-    </Button>
-  );
-}
-
-const Blob = ({ className }: { className?: string }) => (
-  <div
-    className={cn(
-      "absolute rounded-full mix-blend-multiply filter blur-3xl opacity-30 -z-10",
-      className
-    )}
-  />
-);
+import { AlertTriangle, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { SectionLabel } from "@/components/section-label";
+import { SplitReveal } from "@/components/motion/split-reveal";
+import { Magnetic } from "@/components/motion/magnetic";
+import { ContactForm } from "@/components/contact-form";
+import { contact, officeHours } from "@/lib/site";
 
 export default function ContactSection() {
-  const initialState: FormState = { message: "", errors: undefined, isSuccess: false };
-  const [state, setState] = useState<FormState>(initialState);
-  const [pending, setPending] = useState(false);
-  const { toast } = useToast();
-  const formRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (state.message) {
-      toast({
-        title: state.isSuccess ? "Success!" : "Error",
-        description: state.message,
-        variant: state.isSuccess ? "default" : "destructive",
-      });
-    }
-    if (state.isSuccess) {
-      formRef.current?.reset();
-    }
-  }, [state, toast]);
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setPending(true);
-    const formData = new FormData(e.currentTarget);
-    const result = await submitContactForm(state, formData);
-    setState(result);
-    setPending(false);
-  }
-
   return (
-    <section id="contact" className="w-full relative bg-secondary/30 py-24 sm:py-32 overflow-hidden">
-      <Blob className="w-[40rem] h-[40rem] bg-purple-200 -top-16 -left-32" />
-      <Blob className="w-[40rem] h-[40rem] bg-blue-200 -bottom-16 -right-32" />
+    <section id="contact" className="grain on-ink relative overflow-hidden bg-ink py-24 text-paper md:py-36">
+      <div className="container relative z-10">
+        <SectionLabel index="06" label="Contact Us" className="text-paper/70" />
 
-      <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-16">
-          <div className="space-y-2">
-            <h2 className="text-5xl font-black tracking-tighter bg-gradient-to-r from-primary via-blue-500 to-blue-600 bg-clip-text text-transparent">
-              Contact Us
-            </h2>
-            <p className="max-w-[700px] text-foreground/80 md:text-lg">
-              Ready to take care of your vision? Get in touch to schedule your appointment
+        <SplitReveal
+          text={"Ready to take care\nof _your vision?_"}
+          className="mt-10 max-w-5xl font-display text-[clamp(2.4rem,6vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+        />
+        <p className="mt-8 max-w-lg text-lg leading-relaxed text-paper/70">
+          Get in touch to schedule your appointment.
+        </p>
+
+        <div className="mt-16 grid gap-px overflow-hidden rounded-sm bg-paper/10 md:mt-24 md:grid-cols-12">
+          <div className="bg-ink p-6 md:col-span-7 md:p-10">
+            <h3 className="eyebrow text-paper/60">Book Appointment</h3>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/80">
+              Send a request and the clinic will get back to you, or call or email the clinic directly.
             </p>
-          </div>
-        </div>
+            <ContactForm />
+            <p className="eyebrow mt-12 border-t border-paper/10 pt-10 text-paper/60">Prefer to call or email?</p>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+              <Magnetic>
+                <a
+                  href={contact.phoneHref}
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-paper/25 px-7 py-4 font-medium transition-colors hover:border-paper hover:bg-paper hover:text-ink sm:w-auto"
+                >
+                  <Phone className="h-5 w-5" aria-hidden="true" />
+                  Call {contact.phoneDisplay}
+                </a>
+              </Magnetic>
+              <a
+                href={contact.bookingHref}
+                className="inline-flex items-center justify-center gap-3 rounded-full border border-paper/25 px-7 py-4 transition-colors hover:border-paper hover:bg-paper/5"
+              >
+                <Mail className="h-5 w-5" aria-hidden="true" />
+                Email the clinic
+              </a>
+            </div>
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
-          <div className="bg-white/60 backdrop-blur-sm border border-slate-200/50 shadow-lg rounded-3xl p-8 space-y-8">
-            <h3 className="text-2xl font-bold text-blue-800">Get in Touch</h3>
-
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <Mail className="h-6 w-6 text-primary mt-1" />
-                <div>
-                  <h4 className="font-semibold text-foreground">Email</h4>
-                  <a href={`mailto:${doctor.contact.email}`} className="text-foreground/80 hover:text-primary transition-colors">
-                    {doctor.contact.email}
+            <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+              <div>
+                <dt className="eyebrow text-paper/60">Email</dt>
+                <dd className="mt-1">
+                  <a href={contact.emailHref} className="tap-link break-all text-lg md:text-xl">
+                    <span className="link-underline">{contact.email}</span>
                   </a>
-                </div>
+                </dd>
               </div>
-              <div className="flex items-start gap-4">
-                <Phone className="h-6 w-6 text-primary mt-1" />
-                <div>
-                  <h4 className="font-semibold text-foreground">Phone</h4>
-                  <p className="text-foreground/80">{doctor.contact.phone}</p>
-                </div>
+              <div>
+                <dt className="eyebrow text-paper/60">Phone</dt>
+                <dd className="mt-1">
+                  <a href={contact.phoneHref} className="tap-link text-lg md:text-xl">
+                    <span className="link-underline">{contact.phoneDisplay}</span>
+                  </a>
+                </dd>
               </div>
-              <div className="flex items-start gap-4">
-                <Clock className="h-6 w-6 text-primary mt-1" />
-                <div>
-                  <h4 className="font-semibold text-foreground">Office Hours</h4>
-                  <div className="text-foreground/80 space-y-1">
-                    {doctor.officeHours.map((line) => (
-                      <p key={line}>{line}</p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-blue-100/40 rounded-xl p-6">
-                 <div className="flex items-center gap-3 mb-2">
-                    <AlertTriangle className="h-5 w-5 text-blue-600" />
-                    <h4 className="font-bold text-blue-800 text-lg">Emergency Eye Care</h4>
-                 </div>
-              <p className="text-blue-900/80">
-                For urgent eye care needs, please call our office number. We prioritize emergency cases and will do our best to accommodate you as soon as possible.
-              </p>
-            </div>
+            </dl>
           </div>
 
-          <Card className="shadow-2xl rounded-3xl border-2 border-cyan-200/50 bg-white/60 backdrop-blur-sm">
-            <CardContent className="p-8">
-                <h3 className="text-2xl font-bold text-cyan-700 mb-6">Book Appointment</h3>
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="fullName" className="font-semibold">Full Name <span className="text-destructive">*</span></Label>
-                  <Input id="fullName" name="fullName" placeholder="Enter your full name" aria-label="Full Name" />
-                  {state.errors?.fullName && <p className="text-destructive text-sm mt-1">{state.errors.fullName[0]}</p>}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="font-semibold">Email Address <span className="text-destructive">*</span></Label>
-                  <Input id="email" name="email" type="email" placeholder="Enter your email address" aria-label="Email Address" />
-                  {state.errors?.email && <p className="text-destructive text-sm mt-1">{state.errors.email[0]}</p>}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="mobile" className="font-semibold">Mobile Number <span className="text-destructive">*</span></Label>
-                  <Input id="mobile" name="mobile" type="tel" placeholder="Enter your mobile number" aria-label="Mobile Number" />
-                  {state.errors?.mobile && <p className="text-destructive text-sm mt-1">{state.errors.mobile[0]}</p>}
-                </div>
-                <div className="space-y-2">
-                   <Label htmlFor="message" className="font-semibold">Message</Label>
-                   <Textarea id="message" name="message" placeholder="Tell us about your concerns or preferred appointment time..." rows={4} aria-label="Message"/>
-                   {state.errors?.message && <p className="text-destructive text-sm mt-1">{state.errors.message[0]}</p>}
-                </div>
-                <SubmitButton pending={pending} />
-              </form>
-            </CardContent>
-          </Card>
+          <div className="flex flex-col justify-between gap-10 bg-ink p-6 md:col-span-5 md:p-10">
+            <div>
+              <h3 className="eyebrow text-paper/60">Office Hours</h3>
+              <ul className="mt-6">
+                {officeHours.map((h) => (
+                  <li key={h.day} className="flex items-baseline justify-between gap-4 border-b border-paper/10 py-3">
+                    <span className="font-display text-xl">{h.day}</span>
+                    <span className="text-right text-sm text-paper/70">{h.place}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-sm border border-glint/40 p-5">
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="h-5 w-5 text-glint" aria-hidden="true" />
+                <h3 className="font-medium">Emergency Eye Care</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-paper/75">
+                For urgent eye care needs, please call our office number. We prioritize emergency cases and will do our
+                best to accommodate you as soon as possible.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-paper/75">
+                For an eye injury, a chemical splash or sudden loss of vision, go to the nearest hospital emergency room
+                right away.
+              </p>
+              <a href={contact.phoneHref} className="tap-link mt-2 gap-1 text-sm text-glint">
+                <span className="link-underline">Call {contact.phoneDisplay}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

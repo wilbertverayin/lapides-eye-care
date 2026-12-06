@@ -4,57 +4,44 @@
 
 @layer base {
   :root {
-    --background: 240 100% 98%; /* #f5f5ff */
-    --foreground: 253 45% 24%; /* #2a1c5b */
+    --paper: 214 78% 98%;
+    --tint: 213 75% 95%;
+    --ink: 210 73% 15%;
+    --ink-soft: 212 30% 33%;
+    --signal: 216 91% 47%;
+    --glint: 214 100% 74%;
+    --mist: 213 61% 90%;
+    --hl: var(--signal);
+
+    --background: var(--paper);
+    --foreground: var(--ink);
 
     --card: 0 0% 100%;
-    --card-foreground: 253 45% 24%;
+    --card-foreground: var(--ink);
 
     --popover: 0 0% 100%;
-    --popover-foreground: 253 45% 24%;
+    --popover-foreground: var(--ink);
 
-    --primary: 260 100% 68%; /* #a85eff */
+    --primary: var(--signal);
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 20% 94%;
-    --secondary-foreground: 253 45% 24%;
+    --secondary: var(--tint);
+    --secondary-foreground: var(--ink);
 
-    --muted: 240 20% 94%;
-    --muted-foreground: 240 5% 45%;
+    --muted: var(--tint);
+    --muted-foreground: var(--ink-soft);
 
-    --accent: 220 100% 70%; /* #6699ff */
-    --accent-foreground: 253 45% 24%;
+    --accent: var(--tint);
+    --accent-foreground: var(--ink);
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 10% 90%;
-    --input: 0 0% 100%;
-    --ring: 260 100% 68%;
+    --border: var(--mist);
+    --input: var(--mist);
+    --ring: var(--signal);
 
-    --radius: 0.8rem;
-  }
-
-  .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 213 94% 68%;
+    --radius: 0.5rem;
   }
 }
 
@@ -62,11 +49,80 @@
   * {
     @apply border-border;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground;
-    background-image: linear-gradient(135deg, #e9e3ff 0%, #d1f3ff 100%);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
   }
-  section {
-    @apply w-full py-12 md:py-20 lg:py-28;
+  ::selection {
+    background: hsl(var(--signal));
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--hl));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@layer components {
+  .on-ink {
+    --hl: var(--glint);
+  }
+  .eyebrow {
+    @apply text-sm font-medium tracking-[0.01em];
+  }
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible,
+  .tap-link:hover > .link-underline,
+  .tap-link:focus-visible > .link-underline {
+    background-size: 100% 1px;
+  }
+  /* A 44px-tall tap area for small text links; the underline stays on the inner .link-underline text. */
+  .tap-link {
+    @apply inline-flex min-h-11 items-center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

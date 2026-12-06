@@ -1,61 +1,79 @@
-import { Mail, Phone } from "lucide-react";
-import { doctor } from "@/content/doctor";
+import { contact, doctor, navLinks, officeHours } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-gradient-to-br from-[#2a1c5b] to-[#413a69] text-primary-foreground py-16 overflow-hidden">
-      {/* Decorative Blobs */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2 -z-10"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-purple-500/10 rounded-full filter blur-3xl translate-x-1/2 translate-y-1/2 -z-10"></div>
-      
-      <div className="container mx-auto relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 text-white">
-              {/* Column 1: Doctor's Info */}
-              <div className="space-y-3">
-                  <h3 className="text-2xl font-bold">{doctor.name}</h3>
-                  <p className="text-white/80">{doctor.jobTitle}</p>
-                  <p className="text-white/80">{doctor.specialty}</p>
-              </div>
-
-              {/* Column 2: Quick Contact */}
-              <div className="space-y-4">
-                  <h4 className="text-xl font-semibold text-blue-300">Quick Contact</h4>
-                  <ul className="space-y-3">
-                      <li className="flex items-center gap-3">
-                          <Mail className="h-5 w-5 text-blue-300" />
-                          <a href={`mailto:${doctor.contact.email}`} className="text-white/80 hover:text-white transition-colors">
-                              {doctor.contact.email}
-                          </a>
-                      </li>
-                      <li className="flex items-center gap-3">
-                          <Phone className="h-5 w-5 text-blue-300" />
-                          <span className="text-white/80">{doctor.contact.phone}</span>
-                      </li>
-                  </ul>
-              </div>
-
-              {/* Column 3: Clinic Hours */}
-              <div className="space-y-4">
-                  <h4 className="text-xl font-semibold text-blue-300">Clinic Hours</h4>
-                  <div className="text-white/80 space-y-1 text-sm">
-                      {doctor.hoursSummary.map((line) => (
-                        <p key={line}>{line}</p>
-                      ))}
-                  </div>
-              </div>
+    <footer className="on-ink relative overflow-hidden bg-ink pb-28 pt-16 text-paper md:pb-10">
+      <div className="container">
+        <div className="grid gap-12 border-t border-paper/10 pt-12 md:grid-cols-12">
+          <div className="space-y-2 md:col-span-4">
+            <p className="font-display text-2xl">{doctor.fullName}</p>
+            <p className="text-paper/70">{doctor.title}</p>
+            <p className="text-paper/70">{doctor.focus}</p>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-white/20 text-center">
-              <div className="flex flex-col md:flex-row justify-between items-center text-sm text-white/70">
-                  <p>&copy; 2025 {doctor.nameWithCredentials}. All rights reserved.</p>
-                  <p className="mt-4 md:mt-0">Professional eye care you can trust</p>
-              </div>
-              <div className="mt-6">
-                <a href="https://visibleclinic.com" target="_blank" rel="noopener noreferrer" className="inline-block px-3 py-1 text-xs bg-white/10 text-white/80 rounded-full hover:bg-white/20 transition-colors">
-                    Powered by VisibleClinic
+          <div className="md:col-span-3">
+            <h2 className="eyebrow text-paper/60">Quick Contact</h2>
+            <ul className="mt-2">
+              <li>
+                <a href={contact.emailHref} className="tap-link break-all text-paper/85 hover:text-paper">
+                  <span className="link-underline">{contact.email}</span>
                 </a>
-              </div>
+              </li>
+              <li>
+                <a href={contact.phoneHref} className="tap-link text-paper/85 hover:text-paper">
+                  <span className="link-underline">{contact.phoneDisplay}</span>
+                </a>
+              </li>
+            </ul>
           </div>
+
+          <div className="md:col-span-3">
+            <h2 className="eyebrow text-paper/60">Clinic Hours</h2>
+            <ul className="mt-4 space-y-1 text-sm text-paper/80">
+              {officeHours.map((h) => (
+                <li key={h.day}>
+                  {h.day}: {h.place}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <nav aria-label="Footer" className="md:col-span-2">
+            <h2 className="eyebrow text-paper/60">Explore</h2>
+            <ul className="mt-2">
+              {navLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="tap-link text-paper/85 hover:text-paper">
+                    <span className="link-underline">{l.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <p
+          aria-hidden="true"
+          className="mt-16 h-[17vw] select-none overflow-hidden font-display text-[20vw] font-bold leading-[0.8] tracking-[-0.06em] text-paper/[0.08] md:mt-20"
+        >
+          Lapides
+        </p>
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-paper/10 pt-6 text-sm text-paper/60 md:flex-row md:items-center">
+          <p>
+            &copy; {new Date().getFullYear()} {doctor.fullName}, {doctor.postNominals}. All rights reserved.
+          </p>
+          <p>Professional eye care you can trust</p>
+          <a
+            href="https://visibleclinic.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center rounded-full border border-paper/20 px-4 text-xs text-paper/70 transition-colors hover:border-paper/50 hover:text-paper"
+          >
+            Powered by VisibleClinic
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

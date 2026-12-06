@@ -1,78 +1,107 @@
-import { Button } from "@/components/ui/button";
-import { Sparkles } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { doctor } from "@/content/doctor";
+"use client";
 
-const Blob = ({ className }: { className?: string }) => (
-  <div className={cn("absolute rounded-full mix-blend-multiply filter blur-3xl opacity-40 -z-10", className)} />
-);
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowDownRight, Phone } from "lucide-react";
+import { LensStage } from "@/components/hero/lens-stage";
+import { Magnetic } from "@/components/motion/magnetic";
+import { SplitReveal } from "@/components/motion/split-reveal";
+import { contact, doctor } from "@/lib/site";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
-const EyeIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
-        <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
-    </svg>
-)
+const ease = [0.22, 1, 0.36, 1] as const;
 
-const HeartIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-    </svg>
-)
+const specs = ["Comprehensive Ophthalmology", "Cataract Surgery", "Laser Procedures"];
 
 export default function HeroSection() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  const fadeUp = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 1, ease, delay },
+  });
+
   return (
-    <section id="hero" className="relative w-full min-h-[90vh] lg:min-h-screen flex items-center justify-center py-24 sm:py-32 md:py-40 overflow-hidden">
-      
-      <Blob className="w-72 h-72 bg-purple-300 top-[5%] left-[5%]" />
-      <Blob className="w-72 h-72 bg-blue-200 top-[20%] right-[10%]" />
-      <Blob className="w-72 h-72 bg-purple-200 bottom-[15%] right-[25%]" />
-      <Blob className="w-96 h-96 bg-blue-300 bottom-[5%] left-[10%]" />
+    <section
+      ref={ref}
+      id="hero"
+      aria-label="Introduction"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-paper text-ink"
+    >
+      <LensStage
+        progress={scrollYProgress}
+        className="absolute inset-x-0 top-14 h-[40svh] md:bottom-24 md:left-auto md:right-[3%] md:top-24 md:h-auto md:w-[45%]"
+      />
 
-      <div className="absolute top-[15%] left-[10%] w-24 h-24 rounded-full border-2 border-white/20 flex items-center justify-center backdrop-blur-sm -z-10">
-          <EyeIcon className="w-10 h-10 text-purple-400 opacity-60" />
-      </div>
-      <div className="absolute bottom-[10%] right-[10%] w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm -z-10" />
+      <motion.div
+        style={reduce ? undefined : { y: textY, opacity: textOpacity }}
+        className="container relative z-10 flex min-h-[100svh] flex-col justify-start pb-10 pt-[calc(40svh+3rem)] md:justify-center md:pb-28 md:pt-32"
+      >
+        <motion.p {...fadeUp(0.1)} className="eyebrow mb-6 flex items-center gap-3 text-ink-soft">
+          <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+          {doctor.title} / Metro Manila
+        </motion.p>
 
-      <div className="container px-4 md:px-6 z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 text-center md:text-left">
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-tight">
-              {doctor.heroNameLines[0]}<br /> {doctor.heroNameLines[1]}
-            </h1>
-            <p className="text-xl md:text-2xl font-medium text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-cyan-500">
-              {doctor.specialty}
-            </p>
-            <p className="max-w-lg mx-auto md:mx-0 text-foreground/80 md:text-lg">
-              Board-certified ophthalmologist providing patient-centered eye care with expertise in advanced surgical procedures and comprehensive eye health solutions.
-            </p>
-            <div className="flex justify-center md:justify-start">
-              <Button asChild size="lg" className="rounded-full font-bold text-lg px-8 py-6 shadow-lg bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-primary-foreground transform hover:scale-105">
-                <Link href="#contact">
-                  Book an Appointment
-                  <Sparkles className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <div className="hidden md:flex justify-center items-center">
-            <div className="relative">
-              <div className="w-80 h-80 lg:w-96 lg:h-96 p-2 bg-white/20 rounded-full shadow-2xl backdrop-blur-sm">
-                <Image
-                  src="/glasses.jpeg"
-                  width={400}
-                  height={400}
-                  alt="A pair of stylish eyeglasses"
-                  className="rounded-full object-cover w-full h-full"
-                  data-ai-hint="eyeglasses table"
-                />
-                 <div className="absolute bottom-10 left-10 p-2 bg-white/30 rounded-full shadow-lg backdrop-blur-sm">
-                     <HeartIcon className="w-6 h-6 text-blue-500" />
-                 </div>
-              </div>
-            </div>
+        <SplitReveal
+          as="h1"
+          immediate
+          delay={0.2}
+          stagger={0.09}
+          text={`Jomel G.\n_Lapides_`}
+          className="font-display text-[clamp(3rem,8vw,7.6rem)] font-bold leading-[0.98] tracking-[-0.04em]"
+        />
+
+        <motion.p {...fadeUp(0.55)} className="mt-4 text-base font-medium tracking-[0.04em] text-ink-soft">
+          {doctor.postNominals}
+        </motion.p>
+
+        <motion.p {...fadeUp(0.7)} className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-ink-soft md:text-lg">
+          Board-certified ophthalmologist providing patient-centered eye care with expertise in advanced
+          surgical procedures and comprehensive eye health solutions.
+        </motion.p>
+
+        <motion.div {...fadeUp(0.85)} className="mt-8 flex flex-wrap items-center gap-4">
+          <Magnetic>
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-3 rounded-full bg-signal py-4 pl-7 pr-5 text-base font-medium text-white shadow-[0_18px_40px_-18px_hsl(var(--signal))] transition-colors hover:bg-ink"
+            >
+              Book an appointment
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-signal transition-transform duration-500 ease-optic group-hover:rotate-[-45deg]">
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </a>
+          </Magnetic>
+          <a
+            href={contact.phoneHref}
+            className="inline-flex items-center gap-3 rounded-full border border-ink/20 bg-white/60 px-6 py-4 text-base text-ink transition-colors hover:border-ink"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            {contact.phoneDisplay}
+          </a>
+        </motion.div>
+      </motion.div>
+
+      <div className="absolute inset-x-0 bottom-0 z-10 hidden border-t border-ink/10 md:block">
+        <div className="container flex items-center justify-between py-5">
+          <ul className="flex gap-10">
+            {specs.map((s, i) => (
+              <motion.li key={s} {...fadeUp(1 + i * 0.1)} className="eyebrow flex gap-3 text-ink-soft">
+                <span className="text-signal">0{i + 1}</span>
+                {s}
+              </motion.li>
+            ))}
+          </ul>
+          <div className="eyebrow flex items-center gap-3 text-ink-soft">
+            Scroll
+            <span className="relative block h-10 w-px overflow-hidden bg-ink/15">
+              <span className="absolute inset-0 animate-scroll-cue bg-signal" />
+            </span>
           </div>
         </div>
       </div>
