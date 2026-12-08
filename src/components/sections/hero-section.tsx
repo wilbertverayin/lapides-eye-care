@@ -9,8 +9,6 @@ import { SplitReveal } from "@/components/motion/split-reveal";
 import { contact, doctor } from "@/lib/site";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
 const specs = ["Comprehensive Ophthalmology", "Cataract Surgery", "Laser Procedures"];
 
 export default function HeroSection() {
@@ -20,11 +18,6 @@ export default function HeroSection() {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
-  const fadeUp = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 1, ease, delay },
-  });
 
   return (
     <section
@@ -42,10 +35,12 @@ export default function HeroSection() {
         style={reduce ? undefined : { y: textY, opacity: textOpacity }}
         className="container relative z-10 flex min-h-[100svh] flex-col justify-start pb-10 pt-[calc(40svh+3rem)] md:justify-center md:pb-28 md:pt-32"
       >
-        <motion.p {...fadeUp(0.1)} className="eyebrow mb-6 flex items-center gap-3 text-ink-soft">
+        {/* Entrance runs in CSS (transform only) so this text paints with the HTML, before
+            hydration. The old opacity fade held the LCP paragraph back until JS ran. */}
+        <p style={{ animationDelay: "0.1s" }} className="animate-hero-rise motion-reduce:animate-none eyebrow mb-6 flex items-center gap-3 text-ink-soft">
           <span className="h-1.5 w-1.5 rounded-full bg-signal" />
           {doctor.title} / Metro Manila
-        </motion.p>
+        </p>
 
         <SplitReveal
           as="h1"
@@ -56,16 +51,16 @@ export default function HeroSection() {
           className="font-display text-[clamp(3rem,8vw,7.6rem)] font-bold leading-[0.98] tracking-[-0.04em]"
         />
 
-        <motion.p {...fadeUp(0.55)} className="mt-4 text-base font-medium tracking-[0.04em] text-ink-soft">
+        <p style={{ animationDelay: "0.55s" }} className="animate-hero-rise motion-reduce:animate-none mt-4 text-base font-medium tracking-[0.04em] text-ink-soft">
           {doctor.postNominals}
-        </motion.p>
+        </p>
 
-        <motion.p {...fadeUp(0.7)} className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-ink-soft md:text-lg">
+        <p style={{ animationDelay: "0.7s" }} className="animate-hero-rise motion-reduce:animate-none mt-5 max-w-md text-[0.95rem] leading-relaxed text-ink-soft md:text-lg">
           Board-certified ophthalmologist providing patient-centered eye care with expertise in advanced
           surgical procedures and comprehensive eye health solutions.
-        </motion.p>
+        </p>
 
-        <motion.div {...fadeUp(0.85)} className="mt-8 flex flex-wrap items-center gap-4">
+        <div style={{ animationDelay: "0.85s" }} className="animate-hero-rise motion-reduce:animate-none mt-8 flex flex-wrap items-center gap-4">
           <Magnetic>
             <a
               href="#contact"
@@ -84,17 +79,21 @@ export default function HeroSection() {
             <Phone className="h-4 w-4" aria-hidden="true" />
             {contact.phoneDisplay}
           </a>
-        </motion.div>
+        </div>
       </motion.div>
 
       <div className="absolute inset-x-0 bottom-0 z-10 hidden border-t border-ink/10 md:block">
         <div className="container flex items-center justify-between py-5">
           <ul className="flex gap-10">
             {specs.map((s, i) => (
-              <motion.li key={s} {...fadeUp(1 + i * 0.1)} className="eyebrow flex gap-3 text-ink-soft">
+              <li
+                key={s}
+                style={{ animationDelay: `${1 + i * 0.1}s` }}
+                className="eyebrow flex animate-hero-rise gap-3 text-ink-soft motion-reduce:animate-none"
+              >
                 <span className="text-signal">0{i + 1}</span>
                 {s}
-              </motion.li>
+              </li>
             ))}
           </ul>
           <div className="eyebrow flex items-center gap-3 text-ink-soft">

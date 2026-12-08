@@ -40,13 +40,14 @@ export function SplitReveal({
   return (
     <Component className={className}>
       <span className="sr-only">{text.replace(/\n/g, " ").replace(/_/g, "")}</span>
+      {/* `immediate` (the hero) animates in CSS so the words run from the first paint,
+          not after hydration; scroll-triggered reveals keep using motion. */}
       <motion.span
         aria-hidden="true"
         className="block"
-        initial="hidden"
         {...(immediate
-          ? { animate: "show" }
-          : { whileInView: "show", viewport: { once: true, amount: 0.4 } })}
+          ? {}
+          : { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.4 } })}
       >
         {lines.map((line, lineIndex) => (
           <span key={lineIndex} className="block">
@@ -60,16 +61,28 @@ export function SplitReveal({
                 <Fragment key={wordIndex}>
                   {wordIndex > 0 && " "}
                   <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] pr-[0.04em] align-bottom">
-                    <motion.span
-                      className={cn(
-                        "inline-block will-change-transform",
-                        italic && "text-[hsl(var(--hl))]"
-                      )}
-                      variants={word}
-                      custom={{ delay: delay + order * stagger }}
-                    >
-                      {clean}
-                    </motion.span>
+                    {immediate ? (
+                      <span
+                        className={cn(
+                          "inline-block animate-hero-word motion-reduce:animate-none",
+                          italic && "text-[hsl(var(--hl))]"
+                        )}
+                        style={{ animationDelay: `${delay + order * stagger}s` }}
+                      >
+                        {clean}
+                      </span>
+                    ) : (
+                      <motion.span
+                        className={cn(
+                          "inline-block will-change-transform",
+                          italic && "text-[hsl(var(--hl))]"
+                        )}
+                        variants={word}
+                        custom={{ delay: delay + order * stagger }}
+                      >
+                        {clean}
+                      </motion.span>
+                    )}
                   </span>
                 </Fragment>
               );
