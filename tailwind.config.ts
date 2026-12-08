@@ -113,6 +113,14 @@ export default {
             height: '0',
           },
         },
+        'hero-rise': {
+          from: { transform: 'translateY(24px)' },
+          to: { transform: 'none' },
+        },
+        'hero-word': {
+          from: { transform: 'translateY(110%) rotate(4deg)' },
+          to: { transform: 'none' },
+        },
         'scroll-cue': {
           '0%': { transform: 'scaleY(0)', transformOrigin: 'top' },
           '45%': { transform: 'scaleY(1)', transformOrigin: 'top' },
@@ -123,6 +131,8 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'hero-rise': 'hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'hero-word': 'hero-word 1s cubic-bezier(0.22, 1, 0.36, 1) both',
         'scroll-cue': 'scroll-cue 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite',
       },
     },

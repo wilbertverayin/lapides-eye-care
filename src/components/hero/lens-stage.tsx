@@ -34,7 +34,10 @@ export function LensStage({ progress, className }: { progress: MotionValue<numbe
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
       .connection;
     const slow = Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType ?? "");
-    if (reduced || slow || !supportsWebGL()) {
+    // Phones keep the SVG lens: the three.js scene costs seconds of main-thread work
+    // on a mid-range phone for a hero that is mostly off screen after the first scroll.
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    if (reduced || slow || phone || !supportsWebGL()) {
       setMode("static");
       return;
     }
