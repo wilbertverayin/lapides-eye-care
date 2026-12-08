@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowDownRight, Phone } from "lucide-react";
-import { LensStage } from "@/components/hero/lens-stage";
+import Image from "next/image";
 import { Magnetic } from "@/components/motion/magnetic";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { contact, doctor } from "@/lib/site";
@@ -26,14 +26,10 @@ export default function HeroSection() {
       aria-label="Introduction"
       className="relative isolate min-h-[100svh] overflow-hidden bg-paper text-ink"
     >
-      <LensStage
-        progress={scrollYProgress}
-        className="absolute inset-x-0 top-14 h-[40svh] md:bottom-24 md:left-auto md:right-[3%] md:top-24 md:h-auto md:w-[45%]"
-      />
-
+      <div className="container relative z-10 grid min-h-[100svh] items-center gap-12 pb-12 pt-28 md:grid-cols-12 md:gap-10 md:pb-32 md:pt-32">
       <motion.div
         style={reduce ? undefined : { y: textY, opacity: textOpacity }}
-        className="container relative z-10 flex min-h-[100svh] flex-col justify-start pb-10 pt-[calc(40svh+3rem)] md:justify-center md:pb-28 md:pt-32"
+        className="flex flex-col md:col-span-7"
       >
         {/* Entrance runs in CSS (transform only) so this text paints with the HTML, before
             hydration. The old opacity fade held the LCP paragraph back until JS ran. */}
@@ -81,6 +77,27 @@ export default function HeroSection() {
           </a>
         </div>
       </motion.div>
+
+      <figure
+        style={{ animationDelay: "0.4s" }}
+        className="animate-hero-rise motion-reduce:animate-none md:col-span-5"
+      >
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-sm bg-mist md:max-h-[70svh] md:max-w-none">
+          <Image
+            src="/jomellapides-operating.jpeg"
+            alt="Dr. Jomel Lapides performing eye surgery"
+            fill
+            priority
+            sizes="(min-width: 768px) 40vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <figcaption className="eyebrow mt-4 flex justify-between text-ink-soft">
+          <span>Dr. Lapides</span>
+          <span>Cataract &amp; laser surgery</span>
+        </figcaption>
+      </figure>
+      </div>
 
       <div className="absolute inset-x-0 bottom-0 z-10 hidden border-t border-ink/10 md:block">
         <div className="container flex items-center justify-between py-5">
