@@ -48,7 +48,7 @@ export default function AboutSection() {
                 {credentials.map((cred, i) => (
                   <li
                     key={cred}
-                    className="group flex items-baseline gap-6 border-b border-ink/15 py-5 transition-colors duration-500 hover:bg-ink hover:text-paper md:px-3"
+                    className="group relative flex items-baseline gap-6 border-b hover:rounded-md border-ink/15 px-3 py-5 transition-all duration-300 ease-optic hover:z-10 hover:-translate-y-1.5 hover:scale-[1.03] hover:border-transparent hover:bg-ink hover:text-paper hover:shadow-[0_24px_48px_-16px_hsl(var(--ink)/0.55)] motion-reduce:transform-none"
                   >
                     <span className="tabular-nums text-xs text-ink-soft transition-colors group-hover:text-glint">
                       0{i + 1}
