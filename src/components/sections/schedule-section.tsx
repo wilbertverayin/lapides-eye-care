@@ -46,6 +46,7 @@ export default function ScheduleSection() {
             return (
               <motion.li
                 key={d.day}
+                data-reveal
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -85,6 +86,7 @@ export default function ScheduleSection() {
           {clinics.map((clinic, i) => (
             <motion.li
               key={clinic.name}
+              data-reveal
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
