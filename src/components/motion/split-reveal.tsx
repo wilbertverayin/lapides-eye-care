@@ -73,6 +73,7 @@ export function SplitReveal({
                       </span>
                     ) : (
                       <motion.span
+                        data-reveal
                         className={cn(
                           "inline-block will-change-transform",
                           italic && "text-[hsl(var(--hl))]"
