@@ -49,6 +49,7 @@ function Reason({ index, onActive }: { index: number; onActive: (i: number) => v
   return (
     <li ref={ref} className="border-t border-paper/15 py-10 md:flex md:min-h-[62vh] md:flex-col md:justify-center md:py-0">
       <motion.div
+        data-reveal
         initial={{ opacity: 0.25 }}
         whileInView={{ opacity: 1 }}
         viewport={{ margin: "-35% 0px -35% 0px" }}
